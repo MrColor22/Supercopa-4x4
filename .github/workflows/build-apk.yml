@@ -30,6 +30,18 @@ jobs:
           unzip -q Supercopa4x4-Android-Interface-0.13.zip -d source
           test -f source/supercopa4x4/package.json
 
+      - name: Prepare web assets
+        working-directory: source/supercopa4x4
+        run: |
+          mkdir -p www
+          cp index.html app.js styles.css manifest.webmanifest www/
+          cp -R assets www/
+
+      - name: Configure Capacitor web directory
+        working-directory: source/supercopa4x4
+        run: |
+          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.webDir='www'; fs.writeFileSync(p, JSON.stringify(c,null,2));"
+
       - name: Install dependencies
         working-directory: source/supercopa4x4
         run: npm install
