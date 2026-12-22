@@ -30,7 +30,19 @@ jobs:
         run: |
           unzip -q Supercopa4x4-versao-0.33.zip -d source
           test -f source/fix032/package.json
-          test -f source/fix032/capacitor.config.json
+          test -f source/fix032/index.html
+
+      - name: Prepare web assets
+        working-directory: source/fix032
+        run: |
+          mkdir -p www
+          cp index.html app.js styles.css manifest.webmanifest www/
+          cp -R assets www/
+
+      - name: Configure Capacitor
+        working-directory: source/fix032
+        run: |
+          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.webDir='www'; fs.writeFileSync(p,JSON.stringify(c,null,2));"
 
       - name: Install dependencies
         working-directory: source/fix032
