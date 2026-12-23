@@ -28,7 +28,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q Supercopa4x4-versao-0.33.zip -d source
+          unzip -q Supercopa4x4-versao-0.43.zip -d source
           test -f source/fix032/package.json
           test -f source/fix032/index.html
 
